@@ -30,7 +30,6 @@ export function Navigation() {
             </div>
           </div>
           <Link href="/about">About</Link>
-          <Link href="/blog">Blog</Link>
           <Link href="/contact">Contact</Link>
         </nav>
         <div className="nav-actions"><a className="nav-phone" href="tel:+971559215217">+971 55 921 5217</a><a className="nav-wa" href="https://wa.me/971559215217?text=Hello%20Rovan" aria-label="WhatsApp Rovan">WA</a><a className="nav-cta ripple" href="https://wa.me/971559215217?text=Hello%20Rovan%2C%20I%27d%20like%20to%20reserve%20a%20car." target="_blank" rel="noreferrer">Book now <span>↗</span></a></div>
@@ -42,7 +41,6 @@ export function Navigation() {
             <Link href="/car-types">Categories</Link>
             <Link href="/brands">Brands</Link>
             <Link href="/about">About</Link>
-            <Link href="/blog">Blog</Link>
             <Link href="/contact">Contact</Link>
             <a href="https://wa.me/971559215217?text=Hello%20Rovan%2C%20I%27d%20like%20to%20reserve%20a%20car.">Reserve a car</a>
           </div>
