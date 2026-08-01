@@ -6,8 +6,7 @@ export function Navigation() {
     <header className="site-nav">
       <div className="nav-inner shell">
         <Link className="brand" href="/" aria-label="Rovan Car Rental home">
-          <img src="/brand/rovan-mark.png" alt="" width="48" height="48" />
-          <span>ROVAN<small>CAR RENTAL</small></span>
+          <img src="/brand/rovan-lockup.png" alt="Rovan Car Rental" width="120" height="88" />
         </Link>
         <nav className="desktop-nav" aria-label="Primary navigation">
           <Link href="/">Home</Link>
