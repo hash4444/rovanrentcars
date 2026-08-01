@@ -45,14 +45,19 @@ test("server-renders crawlable location and editorial landing pages", async () =
   assert.match(articleHtml, /Article/);
 });
 
-test("server-renders the complete vehicle page", async () => {
-  const response = await render("/fleet/range-rover-autobiography");
+test("server-renders the complete vehicle page and consolidates the legacy URL", async () => {
+  const [response, legacyResponse] = await Promise.all([
+    render("/fleet/range-rover-vogue-2025"),
+    render("/fleet/range-rover-autobiography"),
+  ]);
   assert.equal(response.status, 200);
+  assert.equal(legacyResponse.status, 308);
+  assert.equal(legacyResponse.headers.get("location"), "http://localhost/fleet/range-rover-vogue-2025");
 
   const html = await response.text();
   assert.match(html, /Range Rover Vogue/);
   assert.match(html, /AED 1,400/);
-  assert.match(html, /Request availability/);
+  assert.match(html, /Request on WhatsApp/);
   assert.match(html, /application\/ld\+json/);
 });
 

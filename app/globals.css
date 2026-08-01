@@ -31,6 +31,7 @@ body, button, input, textarea { font-family: inherit; }
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
 button, input, textarea, select { border-radius: var(--radius-control); }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus-visible { outline:2px solid var(--gold); outline-offset:4px; }
 ::selection { background: var(--red); color: var(--white); }
 
 .shell { width: var(--shell); margin-inline: auto; }
