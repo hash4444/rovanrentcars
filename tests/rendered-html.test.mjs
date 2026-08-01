@@ -23,11 +23,26 @@ test("server-renders the finished Rovan homepage", async () => {
 
   const html = await response.text();
   assert.match(html, /Luxury Car Rental Dubai \| Rovan Car Rental/);
-  assert.match(html, /The art/);
-  assert.match(html, /of arrival/);
+  assert.match(html, /Luxury,/);
+  assert.match(html, /delivered/);
+  assert.match(html, /Find your perfect car/);
   assert.match(html, /971559215217/);
   assert.match(html, /application\/ld\+json/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|react-loading-skeleton/i);
+});
+
+test("server-renders crawlable location and editorial landing pages", async () => {
+  const [locationResponse, articleResponse] = await Promise.all([
+    render("/locations/palm-jumeirah"),
+    render("/blog/driving-in-dubai-guide"),
+  ]);
+  assert.equal(locationResponse.status, 200);
+  assert.equal(articleResponse.status, 200);
+  const [locationHtml, articleHtml] = await Promise.all([locationResponse.text(), articleResponse.text()]);
+  assert.match(locationHtml, /Luxury Car Rental Palm Jumeirah/);
+  assert.match(locationHtml, /BreadcrumbList/);
+  assert.match(articleHtml, /Driving in Dubai/);
+  assert.match(articleHtml, /Article/);
 });
 
 test("server-renders the complete vehicle page", async () => {

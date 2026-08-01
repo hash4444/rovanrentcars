@@ -20,12 +20,18 @@ export async function generateMetadata(): Promise<Metadata> {
     icons: { icon: "/brand/rovan-mark.png", apple: "/brand/rovan-mark.png" },
     openGraph: {
       type: "website",
-      title: "Rovan Car Rental — The Art of Arrival",
+      title: "Rovan Car Rental — Luxury, Delivered",
       description: "Exceptional cars. Considered service. Luxury car rental in Dubai.",
-      images: [{ url: new URL("/og.png", base).toString(), width: 1200, height: 630, alt: "Rovan Car Rental — The Art of Arrival" }],
+      images: [{ url: new URL("/og-rovan.png", base).toString(), width: 1200, height: 630, alt: "Rovan Car Rental — Luxury, Delivered" }],
     },
-    twitter: { card: "summary_large_image", title: "Rovan Car Rental — The Art of Arrival", description: "Luxury car rental, Dubai.", images: [new URL("/og.png", base).toString()] },
+    twitter: { card: "summary_large_image", title: "Rovan Car Rental — Luxury, Delivered", description: "Luxury car rental, Dubai.", images: [new URL("/og-rovan.png", base).toString()] },
     robots: { index: true, follow: true },
+    applicationName: "Rovan Car Rental",
+    authors: [{ name: "Rovan Car Rental", url: base }],
+    creator: "Rovan Car Rental",
+    publisher: "Rovan Car Rental",
+    category: "Luxury car rental",
+    formatDetection: { telephone: false, email: false, address: false },
   };
 }
 

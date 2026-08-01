@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { animate, stagger } from "motion";
 
 export function Experience() {
   useEffect(() => {
@@ -8,6 +9,11 @@ export function Experience() {
     const nav = document.querySelector<HTMLElement>(".site-nav");
     const heroMedia = document.querySelector<HTMLElement>(".hero-media");
     const loaderTimer = window.setTimeout(() => root.classList.add("site-ready"), 720);
+    const heroAnimation = animate(
+      ".hero-sequence",
+      { opacity: [0, 1], transform: ["translateY(26px)", "translateY(0px)"] },
+      { duration: 0.8, delay: stagger(0.1, { startDelay: 0.18 }), ease: [0.22, 1, 0.36, 1] },
+    );
 
     const revealObserver = new IntersectionObserver(
       (entries) => {
@@ -55,6 +61,7 @@ export function Experience() {
     return () => {
       window.clearTimeout(loaderTimer);
       window.removeEventListener("scroll", onScroll);
+      heroAnimation.stop();
       revealObserver.disconnect();
       countObserver.disconnect();
     };
